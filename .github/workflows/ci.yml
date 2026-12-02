@@ -93,7 +93,7 @@ jobs:
       - name: Run E2E Tests
         run: pnpm run test:e2e
 
-      - uses: daun/playwright-report-summary@8bb85779022480a59ed8d33d9a4b8bda1c67666b # v4.0.0
+      - uses: daun/playwright-report-summary@5359ae22f265fd2dfdb7744a0cc6614c5c3abde6 # v4.1.1
         if: always()
         with:
           report-file: playwright-results.json
