@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.7.1
+
+### Patch Changes
+
+- 024f335: Login screen: remove the `\Site\Base\LoginHelper` conflict check
+
 ## 4.7.0
 
 ### Minor Changes
