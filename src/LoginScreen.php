@@ -18,17 +18,6 @@ class LoginScreen
         add_filter('login_redirect', self::login_redirect(...), 10, 3);
         add_action('admin_init', self::create_preview_user(...));
         add_action('admin_init', self::redirect_frontend_only_user(...), 11);
-        add_action('after_setup_theme', self::after_setup_theme(...));
-    }
-
-    /**
-     * Help detecting conflicts
-     */
-    private static function after_setup_theme(): void
-    {
-        if (class_exists('\Site\Base\LoginHelper')) {
-            rhau()->throw_in_dev('[rh-admin-utils] Please remove the class \Site\Base\LoginHelper. It conflicts with this plugin.', \Error::class);
-        }
     }
 
     private static function enqueue_assets(): void
