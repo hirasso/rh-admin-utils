@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.8.0
+
+### Minor Changes
+
+- 0b3c01f: Require PHP 8.4.1, update shipped dependencies
+
+  - `symfony/var-dumper`: 7.4.24 → 8.2.0
+  - `yahnis-elsts/plugin-update-checker`: 5.7 → 6.0
+  - CodeMirror: in-range updates
+
 ## 4.7.1
 
 ### Patch Changes
