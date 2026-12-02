@@ -4,10 +4,9 @@
 
 namespace RH\AdminUtils\Vendor\Composer\Autoload;
 
-class ComposerStaticInitcc04f03401a6c0cdcf09e24e37351b25
+class ComposerStaticInit3668125d28f56efdfa40da5bbf90c46b
 {
     public static $files = array (
-        '480ae35a233ad244434a5bf4a538cbcf' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
         'd932bed042d9001b26e782d33d3fa836' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
         '2df08fb9c91308905211ca7c767910bf' => __DIR__ . '/..' . '/symfony/var-dumper/Resources/functions/dump.php',
     );
@@ -64,6 +63,7 @@ class ComposerStaticInitcc04f03401a6c0cdcf09e24e37351b25
         'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\OpenSSLCaster' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/OpenSSLCaster.php',
         'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\PdoCaster' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/PdoCaster.php',
         'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\PgSqlCaster' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/PgSqlCaster.php',
+        'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\PreviousExceptionStub' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/PreviousExceptionStub.php',
         'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\ProxyManagerCaster' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/ProxyManagerCaster.php',
         'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\RdKafkaCaster' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/RdKafkaCaster.php',
         'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\RedisCaster' => __DIR__ . '/..' . '/symfony/var-dumper/Caster/RedisCaster.php',
@@ -113,9 +113,9 @@ class ComposerStaticInitcc04f03401a6c0cdcf09e24e37351b25
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitcc04f03401a6c0cdcf09e24e37351b25::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitcc04f03401a6c0cdcf09e24e37351b25::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitcc04f03401a6c0cdcf09e24e37351b25::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit3668125d28f56efdfa40da5bbf90c46b::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit3668125d28f56efdfa40da5bbf90c46b::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit3668125d28f56efdfa40da5bbf90c46b::$classMap;
 
         }, null, ClassLoader::class);
     }

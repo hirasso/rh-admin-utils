@@ -8,3 +8,4 @@ overrides:
   '@wp-playground/storage>isomorphic-git': 1.38.8
   express>qs: ^6.16.2
   rimraf>glob: ^14.0.2
+  ws@<8.23.0: ^8.23.0

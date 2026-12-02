@@ -21,7 +21,7 @@ use RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Cloner\Stub;
  *
  * @final
  *
- * @internal since Symfony 7.3
+ * @internal
  */
 class RedisCaster
 {

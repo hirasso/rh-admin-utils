@@ -2,8 +2,7 @@
 
 namespace RH\AdminUtils;
 
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
-use YahnisElsts\PluginUpdateChecker\v5p7\PucFactory as VersionedPucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 /**
  * Check for Updates using Plugin Update Checker
@@ -40,7 +39,7 @@ class UpdateChecker
 
         /**
          * Expect a "$name.zip" attached to every release
-         * @var \YahnisElsts\PluginUpdateChecker\v5p7\Vcs\GitHubApi $api
+         * @var \YahnisElsts\PluginUpdateChecker\v6p0\Vcs\GitHubApi $api
          */
         $api = $checker->getVcsApi();
         $api->enableReleaseAssets("/$name\.zip/i", $api::REQUIRE_RELEASE_ASSETS);
@@ -50,14 +49,10 @@ class UpdateChecker
 
     /**
      * Load the bundled copy of plugin-update-checker (excluded from prefixing, so no autoload entry).
-     * A second copy is safe to load; skipping it just avoids a redundant autoloader.
+     * Other copies on the site are fine: PUC guards its classes and uses the newest loaded version.
      */
     private static function loadLibrary(): void
     {
-        if (class_exists(VersionedPucFactory::class, false)) {
-            return;
-        }
-
         require_once baseDir() . '/vendor-prefixed/yahnis-elsts/plugin-update-checker/plugin-update-checker.php';
     }
 
@@ -68,10 +63,10 @@ class UpdateChecker
     {
         if (
             defined('RHAU_GITHUB_TOKEN')
-            && is_string(RHAU_GITHUB_TOKEN)
-            && !empty(trim(RHAU_GITHUB_TOKEN))
+            && is_string(\RHAU_GITHUB_TOKEN)
+            && !empty(trim(\RHAU_GITHUB_TOKEN))
         ) {
-            return RHAU_GITHUB_TOKEN;
+            return \RHAU_GITHUB_TOKEN;
         }
         return null;
     }

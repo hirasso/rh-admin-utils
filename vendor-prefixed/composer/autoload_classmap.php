@@ -38,6 +38,7 @@ return array(
     'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\OpenSSLCaster' => $vendorDir . '/symfony/var-dumper/Caster/OpenSSLCaster.php',
     'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\PdoCaster' => $vendorDir . '/symfony/var-dumper/Caster/PdoCaster.php',
     'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\PgSqlCaster' => $vendorDir . '/symfony/var-dumper/Caster/PgSqlCaster.php',
+    'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\PreviousExceptionStub' => $vendorDir . '/symfony/var-dumper/Caster/PreviousExceptionStub.php',
     'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\ProxyManagerCaster' => $vendorDir . '/symfony/var-dumper/Caster/ProxyManagerCaster.php',
     'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\RdKafkaCaster' => $vendorDir . '/symfony/var-dumper/Caster/RdKafkaCaster.php',
     'RH\\AdminUtils\\Vendor\\Symfony\\Component\\VarDumper\\Caster\\RedisCaster' => $vendorDir . '/symfony/var-dumper/Caster/RedisCaster.php',

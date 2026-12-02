@@ -12,6 +12,7 @@
 namespace RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Cloner;
 
 use RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\Caster;
+use RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\PreviousExceptionStub;
 use RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Exception\ThrowingCasterException;
 
 /**
@@ -29,6 +30,7 @@ abstract class AbstractCloner implements ClonerInterface
 
         'RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\CutStub' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\StubCaster', 'castStub'],
         'RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\CutArrayStub' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\StubCaster', 'castCutArray'],
+        'RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\ClassDumpStub' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\StubCaster', 'castClassDump'],
         'RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\ConstStub' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\StubCaster', 'castStub'],
         'RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\EnumStub' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\StubCaster', 'castEnum'],
         'RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\ScalarStub' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\StubCaster', 'castScalar'],
@@ -95,6 +97,9 @@ abstract class AbstractCloner implements ClonerInterface
         'Symfony\Component\HttpClient\Response\CurlResponse' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castHttpClientResponse'],
         'Symfony\Component\HttpClient\Response\NativeResponse' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castHttpClientResponse'],
         'Symfony\Component\HttpFoundation\Request' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castRequest'],
+        'Symfony\Component\Messenger\Stamp\ErrorDetailsStamp' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castErrorDetailsStamp'],
+        'Symfony\Component\Messenger\Stamp\HandledStamp' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castHandledStamp'],
+        'Symfony\Component\Messenger\Stamp\SentStamp' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castSentStamp'],
         'Symfony\Component\Uid\Ulid' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castUlid'],
         'Symfony\Component\Uid\Uuid' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castUuid'],
         'Symfony\Component\VarExporter\Internal\LazyObjectState' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\SymfonyCaster', 'castLazyObjectState'],
@@ -167,8 +172,6 @@ abstract class AbstractCloner implements ClonerInterface
         'CurlHandle' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\CurlCaster', 'castCurl'],
 
         'Dba\Connection' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\ResourceCaster', 'castDba'],
-        ':dba' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\ResourceCaster', 'castDba'],
-        ':dba persistent' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\ResourceCaster', 'castDba'],
 
         'GdImage' => ['RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Caster\GdCaster', 'castGd'],
 
@@ -222,6 +225,11 @@ abstract class AbstractCloner implements ClonerInterface
 
     private array $classInfo = [];
     private int $filter = 0;
+
+    /**
+     * @var array<int, array<int, PreviousExceptionStub>>
+     */
+    private array $previousExceptions = [];
 
     /**
      * @param callable[]|null $casters A map of casters
@@ -322,6 +330,7 @@ abstract class AbstractCloner implements ClonerInterface
             }
             restore_error_handler();
             $this->prevErrorHandler = null;
+            $this->previousExceptions = [];
         }
     }
 
@@ -338,6 +347,19 @@ abstract class AbstractCloner implements ClonerInterface
     protected function castObject(Stub $stub, bool $isNested): array
     {
         $obj = $stub->value;
+
+        if ($obj instanceof PreviousExceptionStub) {
+            if ($previous = $this->previousExceptions[spl_object_id($obj->value)][$obj->sharedFrames] ?? null) {
+                $stub->value = $previous;
+
+                return [];
+            }
+
+            $this->previousExceptions[spl_object_id($obj->value)][$obj->sharedFrames] = $obj;
+            $obj = $obj->value;
+            $stub->class = $obj::class;
+        }
+
         $class = $stub->class;
 
         if (str_contains($class, "@anonymous\0")) {

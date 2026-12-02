@@ -62,12 +62,12 @@ class PrefixedDependenciesTest extends IntegrationTestCase
          * in its own file, so a second copy on the site cannot collide.
          */
         $output = $this->runWithoutDevAutoloader(
-            'foreach (["dump", "dd", "trigger_deprecation", "mb_strlen"] as $f)'
+            'foreach (["dump", "dd", "mb_strlen"] as $f)'
                 . ' { echo $f, "=", function_exists($f) ? "y" : "n", ";"; }'
                 . ' echo "prefixed=", function_exists("rhau_vendor_dump") ? "y" : "n";',
         );
 
-        $this->assertStringContainsString('dump=y;dd=y;trigger_deprecation=y;mb_strlen=y;', $output);
+        $this->assertStringContainsString('dump=y;dd=y;mb_strlen=y;', $output);
         $this->assertStringContainsString('prefixed=n', $output);
     }
 

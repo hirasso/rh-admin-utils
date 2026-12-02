@@ -16,7 +16,7 @@ use RH\AdminUtils\Vendor\Symfony\Component\VarDumper\Cloner\Stub;
 /**
  * @author Nicolas Grekas <p@tchwork.com>
  *
- * @internal since Symfony 7.3
+ * @internal
  */
 final class AddressInfoCaster
 {
