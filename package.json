@@ -25,7 +25,7 @@
     "launch:test": "open $(wp-env --config .wp-env.test.json status --json | jq -r .urls.development)",
     "wp": "wp-env run cli wp",
     "composer": "wp-env run cli --env-cwd=wp-content/plugins/rh-admin-utils composer",
-    "test": "pnpm test:pest && pnpm env:test reset && pnpm env:test start && pnpm test:e2e",
+    "test": "pnpm test:pest && pnpm test:e2e",
     "test:pest": "wp-env --config .wp-env.test.json run cli --env-cwd=wp-content/plugins/rh-admin-utils composer test",
     "test:e2e": "pnpm exec playwright test --config ./tests/e2e/playwright.config.ts",
     "test:e2e:ui": "PLAYWRIGHT_ENV=dev pnpm test:e2e --ui",
