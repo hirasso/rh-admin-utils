@@ -32,12 +32,15 @@ final class TestsSetup
 
     public function __construct()
     {
+        \add_filter('pre_http_request', [$this, 'fakeGitHubApi'], 10, 3);
+
         if (!function_exists('register_field_group')) {
             return;
         }
 
         $this->testPage = $this->getTestPage();
         $this->fieldGroup = $this->setupTestFieldGroup();
+        \add_action('init', [$this, 'setupFieldsPostType']);
 
         \add_filter('render_block', [$this, 'renderBlock'], 10, 2);
     }
@@ -145,6 +148,65 @@ final class TestsSetup
             'style' => 'default',
             'active' => true
         ]);
+    }
+
+    /**
+     * A classic-editor post type with the custom field settings, free of required fields
+     */
+    public function setupFieldsPostType(): void
+    {
+        \register_post_type('rhau_fields', [
+            'public' => true,
+            'supports' => ['title'],
+            'label' => 'Field Tests',
+        ]);
+
+        \register_extended_field_group([
+            'title' => 'Custom Field Settings',
+            'fields' => [
+                Textarea::make('Code')
+                    ->withSettings(['rhau_code_field' => 'json']),
+                Text::make('Masked')
+                    ->withSettings(['rhau_mask_field' => '99/99/9999']),
+            ],
+            'location' => [
+                Location::where('post_type', 'rhau_fields'),
+            ],
+        ]);
+    }
+
+    /**
+     * Serve a fake latest release to the UpdateChecker, 404 for its other GitHub requests
+     */
+    public function fakeGitHubApi(mixed $response, array $args, string $url): mixed
+    {
+        $repo = 'https://api.github.com/repos/hirasso/rh-admin-utils/';
+        if (!\str_starts_with($url, $repo)) {
+            return $response;
+        }
+
+        if (!\str_starts_with($url, "{$repo}releases/latest")) {
+            return ['response' => ['code' => 404, 'message' => 'Not Found'], 'body' => '', 'headers' => [], 'cookies' => []];
+        }
+
+        $body = \wp_json_encode([
+            'tag_name' => 'v999.0.0',
+            'name' => 'v999.0.0',
+            'body' => 'Fake release',
+            'draft' => false,
+            'prerelease' => false,
+            'created_at' => '2030-01-01T00:00:00Z',
+            'published_at' => '2030-01-01T00:00:00Z',
+            'zipball_url' => "{$repo}zipball/v999.0.0",
+            'assets' => [[
+                'name' => 'rh-admin-utils.zip',
+                'url' => "{$repo}releases/assets/1",
+                'browser_download_url' => 'https://github.com/hirasso/rh-admin-utils/releases/download/v999.0.0/rh-admin-utils.zip',
+                'download_count' => 0,
+            ]],
+        ]);
+
+        return ['response' => ['code' => 200, 'message' => 'OK'], 'body' => $body, 'headers' => [], 'cookies' => []];
     }
 
 }

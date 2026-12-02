@@ -23,26 +23,23 @@
       "enabled": false
     },
     {
-      "description": "The Renovate Sync workflow runs `composer prefix` on the branch",
+      "description": "The Renovate Sync workflow runs `composer prefix` on the branch. Covered by PrefixedDependenciesTest and dependencies.test.ts, so majors merge too",
       "matchPackageNames": ["symfony/var-dumper", "yahnis-elsts/plugin-update-checker"],
       "enabled": true,
-      "groupName": "prefixed dependencies"
-    },
-    {
-      "description": "The Renovate Sync workflow runs `pnpm build` on the branch",
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["dependencies"],
-      "enabled": true,
-      "groupName": "bundled dependencies"
-    },
-    {
-      "description": "Shipped dependencies: in-range updates merge once CI passes, majors need a review",
-      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "prefixed dependencies",
       "automerge": true
     },
     {
-      "description": "Dev-only and covered by PrefixedDependenciesTest, so majors merge too",
-      "matchPackageNames": ["symfony/var-dumper"],
+      "description": "The Renovate Sync workflow runs `pnpm build` on the branch. Covered by dependencies.test.ts, so majors merge too",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies"],
+      "enabled": true,
+      "groupName": "bundled dependencies",
+      "automerge": true
+    },
+    {
+      "description": "Security fixes for dev tooling: in-range updates merge once CI passes, majors need a review",
+      "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },
     {
