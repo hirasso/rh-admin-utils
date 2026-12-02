@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.7.0
+
+### Minor Changes
+
+- 72e2841: Login screen: site name instead of WP logo, centered form, keep users without `edit_posts` out of the admin, opt-in `preview` user via `rhau/login/create_preview_user`
+
 ## 4.6.0
 
 ### Minor Changes
