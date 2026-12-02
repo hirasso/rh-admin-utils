@@ -1,0 +1,18 @@
+#login {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 0.5rem 0;
+  display: grid;
+  place-content: center;
+}
+
+.login h1 a {
+  width: auto;
+  height: auto;
+  background: none;
+  text-indent: 0;
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}

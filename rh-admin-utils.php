@@ -114,6 +114,7 @@ SendTestEmail::init();
 ACFCodeField::init();
 SimplyStatic::init();
 ACFTextField::init();
+LoginScreen::init();
 Misc::getInstance();
 Commands::init();
 
