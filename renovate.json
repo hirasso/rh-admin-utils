@@ -1,29 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Only dependencies that ship in the release zip. Dev tooling is updated by hand.",
+  "description": "Shipped dependencies and the WordPress test environment. Dev tooling only via lock file maintenance.",
   "extends": ["config:recommended"],
   "enabledManagers": ["composer", "npm"],
   "schedule": ["before 6am on monday"],
   "timezone": "Europe/Berlin",
   "ignorePaths": ["vendor-prefixed/**"],
   "gitIgnoredAuthors": ["bot@rassohilber.com"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "description": "Keeps dev tooling up to date within its version ranges",
+    "enabled": true,
+    "automerge": true
+  },
   "packageRules": [
     {
-      "description": "Disable all Composer packages except the prefixed ones",
-      "matchManagers": ["composer"],
-      "matchPackageNames": ["!symfony/var-dumper", "!yahnis-elsts/plugin-update-checker"],
+      "matchPackageNames": ["*"],
       "enabled": false
     },
     {
       "description": "The Renovate Sync workflow runs `composer prefix` on the branch",
-      "matchManagers": ["composer"],
       "matchPackageNames": ["symfony/var-dumper", "yahnis-elsts/plugin-update-checker"],
+      "enabled": true,
       "groupName": "prefixed dependencies"
-    },
-    {
-      "description": "Disable npm, except the runtime dependencies bundled into assets/",
-      "matchManagers": ["npm"],
-      "enabled": false
     },
     {
       "description": "The Renovate Sync workflow runs `pnpm build` on the branch",
@@ -31,6 +30,31 @@
       "matchDepTypes": ["dependencies"],
       "enabled": true,
       "groupName": "bundled dependencies"
+    },
+    {
+      "description": "Shipped dependencies: in-range updates merge once CI passes, majors need a review",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Dev-only and covered by PrefixedDependenciesTest, so majors merge too",
+      "matchPackageNames": ["symfony/var-dumper"],
+      "automerge": true
+    },
+    {
+      "description": "WordPress test environment: always the latest version, incl. majors",
+      "matchPackageNames": [
+        "roots/wordpress",
+        "wp-phpunit/wp-phpunit",
+        "wp-plugin/**",
+        "wp-theme/**",
+        "@wordpress/env"
+      ],
+      "enabled": true,
+      "groupName": "WordPress core, plugins and themes",
+      "groupSlug": "wordpress",
+      "separateMajorMinor": false,
+      "automerge": true
     }
   ],
   "dependencyDashboard": { "enabled": false }

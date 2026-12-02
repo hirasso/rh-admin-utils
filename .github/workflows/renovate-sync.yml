@@ -43,11 +43,17 @@ jobs:
           pnpm build
           tools/sync-wp-env-core.sh
 
+      - name: Add a changeset for updated shipped dependencies
+        run: |
+          git fetch --quiet --depth 1 origin "$GITHUB_BASE_REF"
+          tools/renovate-changeset.sh FETCH_HEAD "${GITHUB_HEAD_REF//\//-}"
+
       - name: Commit and push
         run: |
-          git add -A -- vendor-prefixed assets .wp-env.json .wp-env.test.json
+          git add -A -- vendor-prefixed assets .changeset \
+            .wp-env.json .wp-env.test.json
           git diff --cached --quiet && exit 0
           git config user.email "bot@rassohilber.com"
           git config user.name "Rasso Hilber's Bot"
-          git commit -m "Regenerate prefixed dependencies, assets and wp-env core"
+          git commit -m "Regenerate derived files and changeset"
           git push
