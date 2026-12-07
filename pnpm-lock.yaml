@@ -16,7 +16,7 @@ importers:
     dependencies:
       '@alpinejs/mask':
         specifier: ^3.14.1
-        version: 3.17.5
+        version: 3.17.6
       '@codemirror/lang-html':
         specifier: ^6.4.9
         version: 6.4.12
@@ -28,7 +28,7 @@ importers:
         version: 6.7.6
       alpinejs:
         specifier: ^3.14.1
-        version: 3.17.5
+        version: 3.17.6
       codemirror:
         specifier: ^6.0.1
         version: 6.0.2
@@ -47,7 +47,7 @@ importers:
         version: 25.9.12
       '@wordpress/env':
         specifier: ^12.1.0
-        version: 12.2.0(@types/node@25.9.12)(supports-color@7.2.0)
+        version: 12.3.0(@types/node@25.9.12)(supports-color@7.2.0)
       browserslist:
         specifier: ^4.29.5
         version: 4.29.6
@@ -87,8 +87,8 @@ importers:
 
 packages:
 
-  '@alpinejs/mask@3.17.5':
-    resolution: {integrity: sha512-Luqp6ZcATVCgUTBSyet40LNezOH+X0QEJpwCa9stFmZT6ozDi3HeLFlNQM8LJJ3Y2fM7psLKBtYrJc7n7WY89w==}
+  '@alpinejs/mask@3.17.6':
+    resolution: {integrity: sha512-8myjevKqmNe85ysOfL00wK67ciorTSA6nveB2gW7nN0EjjhUg93cJZ4KcC19LW3AmBL5FWBJBIGH5zlCJr9+Gg==}
 
   '@babel/runtime@7.29.15':
     resolution: {integrity: sha512-304gsbbGVmQc+cNGHzwHBlqepYdWLKj3VXCQBGt/EGcV7PUPfKI7kAUNW1FZEOCwlQiLvQjg1JEaAlRQ616h+Q==}
@@ -1102,8 +1102,8 @@ packages:
     resolution: {integrity: sha512-BgYZfL2ADCXKOw2wJtkM3slhHotawWkgIRRxq4wEybnZQPjvAp71SPX35xepMykTw8gXlzWcWPTY31hlbnRsDA==}
     engines: {node: 18 >=18.20 || 20 || >=22}
 
-  '@wordpress/env@12.2.0':
-    resolution: {integrity: sha512-lfAsPYAF3/bKPw6NUsdhauFaGCp3UGhv9zfD4bO5b5xGRFy/ctw/MzbVMH52O/PG6j6WeNwmfjkdgmaz5tVcZA==}
+  '@wordpress/env@12.3.0':
+    resolution: {integrity: sha512-UuY73sMHA9xRF17SgCXZWluyxySC1sKh3okXz2n+PhxVCrGEJMUY3OKA3kyTy9DFbhh28z/MO8kpazuA1BhZlw==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -1153,8 +1153,8 @@ packages:
   ajv@8.18.0:
     resolution: {integrity: sha512-PlXPeEWMXMZ7sPYOHqmDyCJzcfNrUr3fGNKtezX14ykXOEIvyK81d+qydx89KY5O71FKMPaQ2vBfBFI5NHR63A==}
 
-  alpinejs@3.17.5:
-    resolution: {integrity: sha512-XewMqRC6zjy8iaUPn86dxjvooAsNai3hUtQbdn0A5H2w7Jt10xHGZ1SczN5+Dvp3UKkuSEt9moy/UaUWOwKdnQ==}
+  alpinejs@3.17.6:
+    resolution: {integrity: sha512-cUjW/G/rjIUy9o/XKnwHFOeQ3+k00p4gs+coaKMxA68Zhs3ZNpMsjTANA0ibsY3hP+9ZnvGVumQzsO1SUQeTRA==}
 
   ansi-colors@4.1.3:
     resolution: {integrity: sha512-/6w/C21Pm1A7aZitlI5Ni/2J6FFQN8i1Cvz3kHABAAbw93v/NlvKdVOqz7CCWz/3iv/JplRSEEZ83XION15ovw==}
@@ -1192,6 +1192,9 @@ packages:
 
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
+
+  argparse@3.0.4:
+    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
 
   array-flatten@1.1.1:
     resolution: {integrity: sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==}
@@ -1823,6 +1826,10 @@ packages:
 
   js-yaml@4.3.2:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+    hasBin: true
+
+  js-yaml@5.5.0:
+    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
     hasBin: true
 
   json-buffer@3.0.1:
@@ -2706,7 +2713,7 @@ packages:
 
 snapshots:
 
-  '@alpinejs/mask@3.17.5': {}
+  '@alpinejs/mask@3.17.6': {}
 
   '@babel/runtime@7.29.15': {}
 
@@ -3841,7 +3848,7 @@ snapshots:
 
   '@wolfy1339/lru-cache@11.0.2-patch.1': {}
 
-  '@wordpress/env@12.2.0(@types/node@25.9.12)(supports-color@7.2.0)':
+  '@wordpress/env@12.3.0(@types/node@25.9.12)(supports-color@7.2.0)':
     dependencies:
       '@inquirer/prompts': 7.10.1(@types/node@25.9.12)
       '@wp-playground/cli': 3.1.66(supports-color@7.2.0)
@@ -3851,7 +3858,7 @@ snapshots:
       cross-spawn: 7.0.6
       docker-compose: 0.24.8
       got: 11.8.6
-      js-yaml: 3.15.2
+      js-yaml: 5.5.0
       ora: 4.1.1
       rimraf: 5.0.10
       simple-git: 4.1.0(supports-color@7.2.0)
@@ -3960,7 +3967,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  alpinejs@3.17.5:
+  alpinejs@3.17.6:
     dependencies:
       '@vue/reactivity': 3.5.46
 
@@ -3991,6 +3998,8 @@ snapshots:
       sprintf-js: 1.0.3
 
   argparse@2.0.1: {}
+
+  argparse@3.0.4: {}
 
   array-flatten@1.1.1: {}
 
@@ -4665,6 +4674,10 @@ snapshots:
   js-yaml@4.3.2:
     dependencies:
       argparse: 2.0.1
+
+  js-yaml@5.5.0:
+    dependencies:
+      argparse: 3.0.4
 
   json-buffer@3.0.1: {}
 
