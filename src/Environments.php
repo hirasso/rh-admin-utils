@@ -296,15 +296,15 @@ class Environments extends Singleton
      */
     private function get_remote_assets_origin(): ?string
     {
-        if (defined('RHAU_REMOTE_ASSETS_ORIGIN')) {
-            return $this->get_origin(RHAU_REMOTE_ASSETS_ORIGIN);
-        }
+        $origin = defined('RHAU_REMOTE_ASSETS_ORIGIN')
+            ? $this->get_origin(RHAU_REMOTE_ASSETS_ORIGIN)
+            : null;
 
         $env = $this->environments['production']
             ?? $this->environments['staging']
             ?? null;
 
-        return $env->origin ?? null;
+        return $origin ?? $env->origin ?? null;
     }
 
     /**
