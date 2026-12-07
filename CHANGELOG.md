@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.8.1
+
+### Patch Changes
+
+- 3400964: Update shipped dependencies
+
+  - `@alpinejs/mask`: 3.17.5 → 3.17.6
+  - `alpinejs`: 3.17.5 → 3.17.6
+
 ## 4.8.0
 
 ### Minor Changes
