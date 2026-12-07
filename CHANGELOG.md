@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.8.2
+
+### Patch Changes
+
+- 516aa54: Fall back to the production/staging origin for missing attachments if `RHAU_REMOTE_ASSETS_ORIGIN` is empty
+
 ## 4.8.1
 
 ### Patch Changes
