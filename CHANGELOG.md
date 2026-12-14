@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.8.3
+
+### Patch Changes
+
+- fe126a3: Update shipped dependencies
+
+  - `symfony/var-dumper`: 8.2.0 → 8.2.1
+
 ## 4.8.2
 
 ### Patch Changes
