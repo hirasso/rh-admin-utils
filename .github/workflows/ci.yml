@@ -161,6 +161,8 @@ jobs:
           commit-message: "[CI] Release"
           version-script: pnpm run version
           publish-script: pnpm changeset git-tag
+          # API mode rejects executable files like rh-admin-utils.php
+          push-with-git-cli: true
           # A personal token, so that the release PR triggers CI (GITHUB_TOKEN PRs don't)
           github-token: ${{ secrets.HIRASSO_ACTIONS_TOKEN }}
         env:
