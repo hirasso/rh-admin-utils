@@ -1,0 +1,36 @@
+name: Monthly Release
+
+# Merges the open release PR if it only contains Renovate's dependency changesets.
+# Pending changesets of my own block it, so those get released manually.
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Merge the release PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Merge the release PR if only Renovate changesets are pending
+        run: |
+          pending=$(find .changeset -name '*.md' ! -name README.md)
+          if [ -z "$pending" ]; then
+            echo "No pending changesets"
+            exit 0
+          fi
+          if grep -v '/renovate-[^/]*\.md$' <<< "$pending"; then
+            echo "Changesets above aren't from Renovate, skipping"
+            exit 0
+          fi
+          gh pr merge changeset-release/main --merge
+        env:
+          # A personal token, so that the merge triggers CI on main (GITHUB_TOKEN merges don't)
+          GH_TOKEN: ${{ secrets.HIRASSO_ACTIONS_TOKEN }}

@@ -9,10 +9,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref }}
-  cancel-in-progress: true
-
 jobs:
   sync:
     name: Sync prefixed dependencies, assets and wp-env core
@@ -22,6 +18,10 @@ jobs:
       && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Job level, so the skipped run triggered by our own push doesn't cancel this one
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.head_ref }}
+      cancel-in-progress: true
 
     steps:
       # A personal token, so that the pushed commit triggers CI again (GITHUB_TOKEN pushes don't)
@@ -46,7 +46,7 @@ jobs:
       - name: Add a changeset for updated shipped dependencies
         run: |
           git fetch --quiet --depth 1 origin "$GITHUB_BASE_REF"
-          tools/renovate-changeset.sh FETCH_HEAD "${GITHUB_HEAD_REF//\//-}"
+          tools/renovate-changeset.sh FETCH_HEAD "renovate-pr-${{ github.event.pull_request.number }}"
 
       - name: Commit and push
         run: |

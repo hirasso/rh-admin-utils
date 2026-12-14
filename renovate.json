@@ -8,6 +8,7 @@
   "ignorePaths": ["vendor-prefixed/**"],
   "gitIgnoredAuthors": ["bot@rassohilber.com"],
   "minimumReleaseAge": "3 days",
+  "prHourlyLimit": 0,
   "vulnerabilityAlerts": {
     "description": "Forced onto alert rules, so security fixes come through for disabled packages too",
     "enabled": true
@@ -15,7 +16,8 @@
   "lockFileMaintenance": {
     "description": "Keeps dev tooling up to date within its version ranges",
     "enabled": true,
-    "automerge": true
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
   },
   "packageRules": [
     {
