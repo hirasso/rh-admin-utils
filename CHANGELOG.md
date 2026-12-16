@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.10.0
+
+### Minor Changes
+
+- 98b1994: ACF flexible content layouts can now be copied ("More layout actions" → "Copy") and pasted into another instance of the same field ("From Clipboard" in the add popup)
+
 ## 4.9.0
 
 ### Minor Changes
