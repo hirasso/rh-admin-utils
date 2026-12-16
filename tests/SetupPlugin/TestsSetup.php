@@ -3,7 +3,9 @@
 namespace RH\AdminUtils\Tests\SetupPlugin;
 
 use Exception;
+use Extended\ACF\Fields\FlexibleContent;
 use Extended\ACF\Fields\Image;
+use Extended\ACF\Fields\Layout;
 use Extended\ACF\Fields\Repeater;
 use Extended\ACF\Fields\Text;
 use Extended\ACF\Fields\Textarea;
@@ -168,6 +170,15 @@ final class TestsSetup
                     ->withSettings(['rhau_code_field' => 'json']),
                 Text::make('Masked')
                     ->withSettings(['rhau_mask_field' => '99/99/9999']),
+                FlexibleContent::make('Single Layout')
+                    ->layouts([
+                        Layout::make('Text')->fields([Text::make('Text')]),
+                    ]),
+                FlexibleContent::make('Two Layouts')
+                    ->layouts([
+                        Layout::make('Text')->fields([Text::make('Text')]),
+                        Layout::make('Image')->fields([Image::make('Image')]),
+                    ]),
             ],
             'location' => [
                 Location::where('post_type', 'rhau_fields'),
