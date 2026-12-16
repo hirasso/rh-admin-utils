@@ -6,7 +6,8 @@ import { cwd, exit } from "node:process";
 import pc from "picocolors";
 
 /** extract colors from common.js module picocolors */
-export const { blue, red, bold, gray, green } = pc;
+export const { blue, red } = pc;
+const { bold, gray, green } = pc;
 
 /**
  * Run a command, stop execution on errors ({ stdio: "inherit" })
