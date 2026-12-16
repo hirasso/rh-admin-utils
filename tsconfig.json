@@ -1,0 +1,22 @@
+{
+  "include": ["resources", "boring.config.ts", "knip.ts"],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./resources/*"]
+    },
+    "target": "es2022",
+    "module": "es2020",
+    "moduleResolution": "bundler",
+    "allowArbitraryExtensions": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["jquery"],
+    // @see https://github.com/AllThingsSmitty/typescript-tips-everyone-should-know#turn-on-the-strict-compiler-options
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
+  }
+}

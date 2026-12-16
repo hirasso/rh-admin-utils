@@ -1,9 +1,10 @@
 allowBuilds:
   '@parcel/watcher': false
-  core-js: false
   esbuild: true
   fs-ext-extra-prebuilt: true
 ignoreWorkspaceRootCheck: true
+minimumReleaseAgeExclude:
+  - boring-bundler
 overrides:
   '@wp-playground/storage>isomorphic-git': 1.38.8
   express>qs: ^6.16.2

@@ -39,8 +39,8 @@ class AdminUtils extends Singleton
      */
     public function enqueue_admin_assets()
     {
-        wp_enqueue_style("rhau-admin", $this->asset_uri("assets/rhau-admin.css"), [], null);
-        wp_enqueue_script("rhau-admin", $this->asset_uri("assets/rhau-admin.js"), ['jquery'], null, true);
+        wp_enqueue_style("rhau-admin", $this->asset_uri("assets/admin.css"), [], null);
+        wp_enqueue_script("rhau-admin", $this->asset_uri("assets/admin.js"), ['jquery'], null, true);
     }
 
     /**

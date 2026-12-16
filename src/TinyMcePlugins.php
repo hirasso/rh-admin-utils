@@ -27,7 +27,7 @@ class TinyMcePlugins
 
     public static function mce_external_plugins($plugins)
     {
-        $plugins['rhauTinyMcePlugins'] = rhau()->asset_uri('assets/rhau-tinymce-plugins.js');
+        $plugins['rhauTinyMcePlugins'] = rhau()->asset_uri('assets/tinymce-plugins.js');
         return $plugins;
     }
 }

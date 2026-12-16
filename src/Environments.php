@@ -181,8 +181,8 @@ class Environments extends Singleton
      */
     public function assets(): void
     {
-        wp_enqueue_style('rhau-environment-links', rhau()->asset_uri("assets/rhau-environment-links.css"), [], null);
-        wp_enqueue_script('rhau-environment-links', rhau()->asset_uri("assets/rhau-environment-links.js"), [], null, true);
+        wp_enqueue_style('rhau-environment-links', rhau()->asset_uri("assets/environment-links.css"), [], null);
+        wp_enqueue_script('rhau-environment-links', rhau()->asset_uri("assets/environment-links.js"), [], null, true);
     }
 
     /**

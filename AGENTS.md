@@ -38,6 +38,12 @@ Stack, setup, local URL and all commands: `README.md` ("Development"). This file
 - Runtime dependencies go in `require-dev` + `extra.strauss.packages`, never `require` (a composer install would pull them into the site). plugin-update-checker is excluded from prefixing. After changing one: `composer prefix`, then `pnpm verify:prefixed`
 - Prefer WordPress-native functionality over reimplementing it (e.g. `list_files()` over `glob()`).
 
+### TypeScript
+
+- Strict TypeScript only, no new `.js` in `resources/`. Admin features: one exported function per file in `resources/js/admin/`, called from `admin.ts`
+- Globals from WordPress (`acf`, `wp`, `tinymce`) are typed in `resources/globals.d.ts`; jQuery is the global `jQuery`, never imported
+- After making changes, run `pnpm typecheck` and `pnpm build`
+
 ## Commits and pull requests
 
 - Keep PR descriptions as brief as possible. The title carries the meaning — most PRs
@@ -64,7 +70,9 @@ Stack, setup, local URL and all commands: `README.md` ("Development"). This file
 | `rh-admin-utils.php` | Plugin entry point |
 | `rh-admin-utils-helper.php` | Companion must-use plugin |
 | `src/` | PHP classes (`RH\AdminUtils\` namespace) |
-| `assets-src/` | JS + SCSS source, built by esbuild into `assets/` |
+| `resources/` | TypeScript + SCSS source, built by boring-bundler into `assets/` |
+| `resources/js/admin/` | One file per admin feature, called from `resources/js/admin.ts` |
+| `resources/alpinejs/components/` | Alpine components (prefix `rhau-x-`) |
 | `vendor-prefixed/` | Strauss-prefixed dependencies |
 | `languages/` | Translations (`pnpm make-pot`) |
 | `tools/` | Build, release and wp-env scripts |

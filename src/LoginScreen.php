@@ -22,7 +22,7 @@ class LoginScreen
 
     private static function enqueue_assets(): void
     {
-        wp_enqueue_style('rhau-login', rhau()->asset_uri('assets/rhau-login.css'), [], null);
+        wp_enqueue_style('rhau-login', rhau()->asset_uri('assets/login.css'), [], null);
     }
 
     /**

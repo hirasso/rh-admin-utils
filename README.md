@@ -42,13 +42,15 @@
 
 ## Development
 
-esbuild (`tools/build.mjs`), SCSS, [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/) for local dev, [changesets](https://github.com/changesets/changesets) for releases. Local URL: `pnpm env status --json`.
+[boring-bundler](https://github.com/hirasso/boring-bundler) (`boring.config.ts`), TypeScript, SCSS, [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/) for local dev, [changesets](https://github.com/changesets/changesets) for releases. Local URL: `pnpm env status --json`.
 
 ```bash
 pnpm env start              # start wp-env
-pnpm watch                  # esbuild watch with live reload
+pnpm watch                  # build + watch with live reload
 pnpm build                  # production asset build
 pnpm format                 # Prettier + PHP Pint
+pnpm typecheck              # TypeScript type check
+pnpm knip                   # unused files, exports and dependencies
 composer analyse            # PHPStan static analysis
 pnpm env:test start         # start the wp-env test environment
 pnpm test:pest              # Pest tests in the wp-env test environment

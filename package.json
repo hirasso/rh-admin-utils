@@ -12,10 +12,11 @@
     "verify:prefixed": "tools/cli/verify-prefixed.js",
     "php-version:check": "tools/cli/php-version-check.js",
     "plugin-version:patch": "tools/cli/plugin-version-patch.js",
-    "bundle": "node tools/build.mjs \"assets-src/*.{js,ts,scss}\" -o assets",
-    "watch": "pnpm run bundle",
-    "build": "pnpm run bundle --production",
-    "format:assets": "pnpm exec prettier --write ./assets-src/ ./tools/cli/",
+    "watch": "boring",
+    "build": "boring build",
+    "typecheck": "tsc",
+    "knip": "knip",
+    "format:assets": "pnpm exec prettier --write ./resources/ ./tools/cli/",
     "format:php": "./vendor/bin/pint",
     "format": "pnpm run format:assets && pnpm run format:php",
     "version": "pnpm changeset version && pnpm run plugin-version:patch && pnpm run make-pot",
@@ -34,18 +35,17 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@playwright/test": "^1.65.0",
+    "@types/alpinejs": "^3.17.0",
+    "@types/alpinejs__mask": "^3.13.4",
     "@types/jquery": "^3.5.34",
     "@types/node": "^25.9.9",
     "@wordpress/env": "^12.1.0",
-    "browserslist": "^4.29.5",
-    "esbuild": "^0.28.2",
-    "esbuild-plugin-browserslist": "^4.0.0",
+    "boring-bundler": "^0.11.0",
     "fast-glob": "^3.3.3",
     "husky": "^9.1.7",
+    "knip": "^6.56.0",
     "lint-staged": "^16.4.0",
     "picocolors": "^1.1.1",
-    "postcss": "^8.5.32",
-    "postcss-preset-env": "^9.6.0",
     "prettier": "3.3.3",
     "sass": "^1.108.0",
     "typescript": "^6.0.3"
@@ -59,6 +59,6 @@
     "codemirror": "^6.0.1"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=24"
   }
 }

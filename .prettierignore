@@ -4,10 +4,10 @@ sync/
 acf-json
 TODO
 templates
-assets-src/fonts
-assets-src/images
-assets-src/static
-assets-src/icons
+resources/fonts
+resources/images
+resources/static
+resources/icons
 *.lock
 .vscode
 *.php

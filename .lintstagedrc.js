@@ -2,8 +2,9 @@
  * This runs anytime before committing files
  */
 export default {
-  "**/*.{js,css,scss}": [
+  "**/*.{js,ts,css,scss}": [
     "prettier --write",
+    () => "pnpm run typecheck", // ← ignore files
     () => "pnpm run build", // ← ignore files
     () => "git add ./assets", // ← ignore files
   ],
