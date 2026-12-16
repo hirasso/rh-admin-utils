@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.9.0
+
+### Minor Changes
+
+- bb0e50d: "Add" buttons of ACF flexible content fields with only one layout now add that layout directly, without the layout popup
+
 ## 4.8.3
 
 ### Patch Changes
