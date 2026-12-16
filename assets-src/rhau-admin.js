@@ -14,6 +14,7 @@ import ACFPasswordUtilities from "./components/alpine/ACFPasswordUtilities/ACFPa
 import ACFCodeField from "./components/alpine/ACFCodeField/ACFCodeField.js";
 import ACFRelationshipField from "./components/alpine/ACFRelationshipField/ACFRelationshipField.js";
 import ACFTextField from "./components/alpine/ACFTextField/ACFTextField.js";
+import initACFFlexibleContent from "./js/acf-flexible-content.js";
 
 export default class RHAU {
   constructor() {
@@ -27,7 +28,7 @@ export default class RHAU {
 
     /** Handle ACF fields */
     this.handleACFWysiwygField();
-    this.handleACFFlexibleContentAdd();
+    initACFFlexibleContent();
 
     // acfRelationshipAddOrderControl();
   }
@@ -323,48 +324,6 @@ export default class RHAU {
     }
     acf?.addAction("ready_field/type=wysiwyg", onReady);
   };
-
-  /**
-   * Skip the layout popup of flexible content fields with only one layout.
-   * Capturing listener, so it runs before ACF's delegated `onClickAdd`
-   */
-  handleACFFlexibleContentAdd() {
-    if (typeof acf?.getField !== "function") return;
-
-    document.addEventListener(
-      "click",
-      (e) => {
-        const button = e.target.closest?.('[data-name="add-layout"]');
-        if (!button) return;
-
-        const $button = $(button);
-        const $field = $button.closest(".acf-field-flexible-content");
-        if (!$field.length) return;
-
-        const field = acf.getField($field);
-        /** Let ACF show its notices */
-        if (!field?.allowAdd?.()) return;
-
-        const $layouts = $(field.getPopupHTML()).find("[data-layout]");
-        if ($layouts.length !== 1 || $layouts.hasClass("disabled")) return;
-
-        e.preventDefault();
-        e.stopPropagation();
-
-        /** Mirror ACF's positioning from `onClickAdd` */
-        const context = $button.data("context");
-        let before = false;
-        if (context === "layout") before = $button.closest(".layout");
-        if (context === "top-actions") before = field.$layouts().first();
-
-        field.add({
-          layout: $layouts.data("layout"),
-          before: before?.length ? before : false,
-        });
-      },
-      true,
-    );
-  }
 }
 
 new RHAU();

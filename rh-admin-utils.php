@@ -87,36 +87,41 @@ function rhau()
  * Initialize the modules
  */
 AdminBarPublishButton::getInstance();
-ACFRestrictToPostTypes::init();
 EditorsAddUsers::getInstance();
 DisableComments::getInstance();
-ACFRestrictFieldAccess::init();
 WpscClearCache::getInstance();
 PendingReviews::getInstance();
-ACFPasswordUtilities::init();
-ACFRelationshipField::init();
 RolesAndCaps::getInstance();
 Environments::getInstance();
 Hardening\Hardening::init();
-ACFSyncFieldGroups::init();
-ACFOembedWhitelist::init();
 ForceLowercaseURLs::init();
 AttachmentsHelper::init();
 RemoveAds::getInstance();
 PageRestrictions::init();
 PrettyPermalinks::init();
-ACFSyncPostDate::init();
-ACFOembedCache::init();
 QueryOptimizer::init();
 AdminDashboard::init();
 TinyMcePlugins::init();
 SendTestEmail::init();
-ACFCodeField::init();
 SimplyStatic::init();
-ACFTextField::init();
 LoginScreen::init();
 Misc::getInstance();
 Commands::init();
+
+/**
+ * Initialize the ACF modules
+ */
+ACFCodeField::init();
+ACFTextField::init();
+ACFOembedCache::init();
+ACFSyncPostDate::init();
+ACFOembedWhitelist::init();
+ACFSyncFieldGroups::init();
+ACFPasswordUtilities::init();
+ACFRelationshipField::init();
+ACFRestrictFieldAccess::init();
+ACFRestrictToPostTypes::init();
+ACFFlexibleContentCopyPaste::init();
 
 /**
  * Support for manual (non-composer) updates

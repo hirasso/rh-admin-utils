@@ -10,6 +10,7 @@ use Extended\ACF\Fields\Repeater;
 use Extended\ACF\Fields\Text;
 use Extended\ACF\Fields\Textarea;
 use Extended\ACF\Fields\URL;
+use Extended\ACF\Fields\WYSIWYGEditor;
 use Extended\ACF\Location;
 use WP_Post;
 
@@ -183,6 +184,59 @@ final class TestsSetup
             'location' => [
                 Location::where('post_type', 'rhau_fields'),
             ],
+        ]);
+
+        $this->setupClipboardFields();
+    }
+
+    /**
+     * Two seamless clones of the same flexible content field
+     */
+    protected function setupClipboardFields(): void
+    {
+        \register_extended_field_group([
+            'title' => 'Shared Sections',
+            'active' => false,
+            'fields' => [
+                FlexibleContent::make('Sections')
+                    ->key('field_rhau_sections')
+                    ->layouts([
+                        Layout::make('Test Block')->fields([
+                            WYSIWYGEditor::make('Content'),
+                            Image::make('Image'),
+                            Repeater::make('Links')->fields([Text::make('Link Text')]),
+                            FlexibleContent::make('Notes')->layouts([
+                                Layout::make('Note')->fields([Text::make('Note')]),
+                            ]),
+                        ]),
+                        Layout::make('Quote')->fields([Text::make('Quote')]),
+                    ]),
+            ],
+            'location' => [
+                Location::where('post_type', 'rhau_fields'),
+            ],
+        ]);
+
+        $clone = fn (string $name) => [
+            'key' => "field_rhau_{$name}",
+            'label' => $name,
+            'name' => $name,
+            'type' => 'clone',
+            'clone' => ['field_rhau_sections'],
+            'display' => 'seamless',
+            'prefix_label' => 0,
+            'prefix_name' => 1,
+        ];
+
+        \acf_add_local_field_group([
+            'key' => 'group_rhau_clipboard',
+            'title' => 'Clipboard',
+            'fields' => [$clone('section_a'), $clone('section_b')],
+            'location' => [[[
+                'param' => 'post_type',
+                'operator' => '==',
+                'value' => 'rhau_fields',
+            ]]],
         ]);
     }
 
