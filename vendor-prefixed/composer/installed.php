@@ -4,7 +4,7 @@
     'name' => 'hirasso/rh-admin-utils',
     'pretty_version' => 'dev-main',
     'version' => 'dev-main',
-    'reference' => '8da5a17798c366c730bf51ec113f9aeef36ea7e0',
+    'reference' => 'ca16157c1e56c4fb8b0be44c99386eeced81b8a1',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

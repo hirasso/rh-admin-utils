@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e095c032cb857b508f6bb281b2fbb54",
+    "content-hash": "8ea7a1c940f37c3d554311046cbd36e3",
     "packages": [
         {
             "name": "composer/installers",
@@ -2728,11 +2728,10 @@
         },
         {
             "name": "pronamic/advanced-custom-fields-pro",
-            "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pronamic/advanced-custom-fields-pro",
-                "reference": "main"
+            "version": "6.8.13.1",
+            "dist": {
+                "type": "zip",
+                "url": "https://github.com/pronamic/advanced-custom-fields-pro/archive/refs/tags/v6.8.13.1.zip"
             },
             "type": "wordpress-plugin"
         },
@@ -6410,9 +6409,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "pronamic/advanced-custom-fields-pro": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

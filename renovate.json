@@ -19,6 +19,21 @@
     "automerge": true,
     "schedule": ["before 6am on monday"]
   },
+  "customManagers": [
+    {
+      "description": "ACF Pro: version and dist url of its package repository in composer.json",
+      "customType": "regex",
+      "managerFilePatterns": ["/^composer\\.json$/"],
+      "matchStrings": [
+        "\"name\": \"pronamic/advanced-custom-fields-pro\",\\s*\"version\": \"(?<currentValue>[^\"]+)\"",
+        "https://github\\.com/pronamic/advanced-custom-fields-pro/archive/refs/tags/v(?<currentValue>[^\"/]+)\\.zip"
+      ],
+      "depNameTemplate": "pronamic/advanced-custom-fields-pro",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "loose",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
   "packageRules": [
     {
       "matchPackageNames": ["*"],
@@ -53,6 +68,16 @@
         "wp-theme/**",
         "@wordpress/env"
       ],
+      "enabled": true,
+      "groupName": "WordPress core, plugins and themes",
+      "groupSlug": "wordpress",
+      "separateMajorMinor": false,
+      "automerge": true
+    },
+    {
+      "description": "ACF Pro from Pronamic's GitHub releases, joins the WordPress group",
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["pronamic/advanced-custom-fields-pro"],
       "enabled": true,
       "groupName": "WordPress core, plugins and themes",
       "groupSlug": "wordpress",

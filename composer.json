@@ -21,12 +21,11 @@
       "type": "package",
       "package": {
         "name": "pronamic/advanced-custom-fields-pro",
-        "version": "dev-main",
+        "version": "6.8.13.1",
         "type": "wordpress-plugin",
-        "source": {
-          "type": "git",
-          "url": "https://github.com/pronamic/advanced-custom-fields-pro",
-          "reference": "main"
+        "dist": {
+          "type": "zip",
+          "url": "https://github.com/pronamic/advanced-custom-fields-pro/archive/refs/tags/v6.8.13.1.zip"
         }
       }
     },
@@ -47,7 +46,7 @@
     "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^11.0",
-    "pronamic/advanced-custom-fields-pro": "dev-main",
+    "pronamic/advanced-custom-fields-pro": "*",
     "roots/wordpress": "^7.1",
     "symfony/var-dumper": "^8.2",
     "szepeviktor/phpstan-wordpress": "^2.0",
