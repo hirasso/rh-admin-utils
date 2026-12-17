@@ -1,15 +1,2 @@
 assets
-sync/
-.env
-acf-json
-TODO
-templates
-resources/fonts
-resources/images
-resources/static
-resources/icons
-*.lock
-.vscode
-*.php
-package-lock.json
 vendor-prefixed
