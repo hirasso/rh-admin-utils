@@ -35,11 +35,9 @@ jobs:
         with:
           wp-env: false
 
-      # installed.php embeds the commit SHA and is read by nothing, so keep the committed one
       - name: Regenerate derived files
         run: |
           composer prefix --quiet
-          git checkout -- vendor-prefixed/composer/installed.php
           pnpm build
           tools/sync-wp-env-core.sh
 

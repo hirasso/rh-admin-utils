@@ -4,7 +4,7 @@
     'name' => 'hirasso/rh-admin-utils',
     'pretty_version' => 'dev-main',
     'version' => 'dev-main',
-    'reference' => '4fc9f3efadf9d67bc7e6f23069667ccbb81aa44c',
+    'reference' => '8da5a17798c366c730bf51ec113f9aeef36ea7e0',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 
@@ -16,9 +16,9 @@
   array (
     'symfony/polyfill-mbstring' => 
     array (
-      'pretty_version' => 'v1.38.1',
-      'version' => '1.38.1.0',
-      'reference' => '14c5439eec4ccff081ac14eca2dc57feb2a66d92',
+      'pretty_version' => 'v1.43.3',
+      'version' => '1.43.3.0',
+      'reference' => '122889ed24dc000165bcbfd77ec412f15cbdfc6a',
       'type' => 'library',
       'install_path' => __DIR__ . '/../symfony/polyfill-mbstring',
       'aliases' => 
@@ -28,11 +28,23 @@
     ),
     'symfony/var-dumper' => 
     array (
-      'pretty_version' => 'v8.1.7',
-      'version' => '8.1.7.0',
-      'reference' => '741a8c4c948b0bb9bd3653daacd3644c73c40ea5',
+      'pretty_version' => 'v8.2.1',
+      'version' => '8.2.1.0',
+      'reference' => '83dab7c8b27fd78a4394c5ae91411003bf9a5252',
       'type' => 'library',
       'install_path' => __DIR__ . '/../symfony/var-dumper',
+      'aliases' => 
+      array (
+      ),
+      'dev_requirement' => true,
+    ),
+    'yahnis-elsts/plugin-update-checker' => 
+    array (
+      'pretty_version' => 'v6.0',
+      'version' => '6.0.0.0',
+      'reference' => 'bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d',
+      'type' => 'library',
+      'install_path' => __DIR__ . '/../yahnis-elsts/plugin-update-checker',
       'aliases' => 
       array (
       ),

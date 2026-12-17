@@ -102,7 +102,10 @@
     }
   },
   "scripts": {
-    "post-install-cmd": "tools/sync-wp-env-core.sh",
+    "post-install-cmd": [
+      "@prefix",
+      "tools/sync-wp-env-core.sh"
+    ],
     "analyse": "./vendor/bin/phpstan analyse --memory-limit=2G",
     "prefix": [
       "rm -rf vendor-prefixed/*/",
