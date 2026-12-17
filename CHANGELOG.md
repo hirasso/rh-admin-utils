@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.10.1
+
+### Patch Changes
+
+- bd3022b: Admin scripts are now written in TypeScript and built with boring-bundler. Asset files dropped their `rhau-` prefix (e.g. `assets/admin.js`), and browser targets now follow `defaults` + Safari/iOS 15
+
 ## 4.10.0
 
 ### Minor Changes
