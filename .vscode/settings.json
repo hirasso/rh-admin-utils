@@ -1,0 +1,6 @@
+{
+  "search.exclude": {
+    "assets/**": true,
+    "vendor-prefixed/**": true
+  }
+}
