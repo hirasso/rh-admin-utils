@@ -2,9 +2,9 @@
   'root' => 
   array (
     'name' => 'hirasso/rh-admin-utils',
-    'pretty_version' => 'dev-main',
-    'version' => 'dev-main',
-    'reference' => 'ca16157c1e56c4fb8b0be44c99386eeced81b8a1',
+    'pretty_version' => 'dev-renovate/wordpress',
+    'version' => 'dev-renovate/wordpress',
+    'reference' => 'ef0bf53cf4a26e8f9fc660e7c042dfc4cec14843',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

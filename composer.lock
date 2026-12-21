@@ -6173,15 +6173,15 @@
         },
         {
             "name": "wp-plugin/simply-static",
-            "version": "3.9.4",
+            "version": "3.9.6",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/simply-static/",
-                "reference": "tags/3.9.4"
+                "reference": "tags/3.9.6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/simply-static.3.9.4.zip"
+                "url": "https://downloads.wordpress.org/plugin/simply-static.3.9.6.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -6200,20 +6200,20 @@
                 "issues": "https://wordpress.org/support/plugin/simply-static",
                 "source": "https://plugins.svn.wordpress.org/simply-static"
             },
-            "time": "2026-12-09T13:30:31+00:00",
-            "published-time": "2026-12-09T13:30:31+00:00"
+            "time": "2026-12-14T09:40:19+00:00",
+            "published-time": "2026-12-14T09:40:19+00:00"
         },
         {
             "name": "wp-plugin/user-switching",
-            "version": "1.13.0",
+            "version": "1.13.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/user-switching/",
-                "reference": "tags/1.13.0"
+                "reference": "tags/1.13.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/user-switching.1.13.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/user-switching.1.13.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -6232,8 +6232,8 @@
                 "issues": "https://wordpress.org/support/plugin/user-switching",
                 "source": "https://plugins.svn.wordpress.org/user-switching"
             },
-            "time": "2026-12-08T20:50:35+00:00",
-            "published-time": "2026-12-08T20:50:35+00:00"
+            "time": "2026-12-15T11:45:27+00:00",
+            "published-time": "2026-12-15T11:45:27+00:00"
         },
         {
             "name": "wp-plugin/wp-super-cache",
