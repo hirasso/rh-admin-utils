@@ -2,9 +2,9 @@
   'root' => 
   array (
     'name' => 'hirasso/rh-admin-utils',
-    'pretty_version' => 'dev-renovate/wordpress',
-    'version' => 'dev-renovate/wordpress',
-    'reference' => 'ef0bf53cf4a26e8f9fc660e7c042dfc4cec14843',
+    'pretty_version' => 'dev-renovate/lock-file-maintenance',
+    'version' => 'dev-renovate/lock-file-maintenance',
+    'reference' => '465013bfff01e933cc20e7c73d5d113d4c28292d',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 
@@ -16,9 +16,9 @@
   array (
     'symfony/polyfill-mbstring' => 
     array (
-      'pretty_version' => 'v1.43.3',
-      'version' => '1.43.3.0',
-      'reference' => '122889ed24dc000165bcbfd77ec412f15cbdfc6a',
+      'pretty_version' => 'v1.44.1',
+      'version' => '1.44.1.0',
+      'reference' => '405fab322b57b5de45db8af1b1ef00d2190c8637',
       'type' => 'library',
       'install_path' => __DIR__ . '/../symfony/polyfill-mbstring',
       'aliases' => 
