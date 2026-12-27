@@ -2,9 +2,9 @@
   'root' => 
   array (
     'name' => 'hirasso/rh-admin-utils',
-    'pretty_version' => 'dev-renovate/lock-file-maintenance',
-    'version' => 'dev-renovate/lock-file-maintenance',
-    'reference' => '465013bfff01e933cc20e7c73d5d113d4c28292d',
+    'pretty_version' => 'dev-renovate/wordpress',
+    'version' => 'dev-renovate/wordpress',
+    'reference' => 'b62f85f52b63d5af81a83bd0e679842e6371e54c',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 
