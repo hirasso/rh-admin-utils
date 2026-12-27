@@ -6255,15 +6255,15 @@
         },
         {
             "name": "wp-plugin/simply-static",
-            "version": "3.9.6",
+            "version": "3.9.8",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/simply-static/",
-                "reference": "tags/3.9.6"
+                "reference": "tags/3.9.8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/simply-static.3.9.6.zip"
+                "url": "https://downloads.wordpress.org/plugin/simply-static.3.9.8.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -6282,8 +6282,8 @@
                 "issues": "https://wordpress.org/support/plugin/simply-static",
                 "source": "https://plugins.svn.wordpress.org/simply-static"
             },
-            "time": "2026-12-14T09:40:19+00:00",
-            "published-time": "2026-12-14T09:40:19+00:00"
+            "time": "2026-12-24T09:30:34+00:00",
+            "published-time": "2026-12-24T09:30:34+00:00"
         },
         {
             "name": "wp-plugin/user-switching",
