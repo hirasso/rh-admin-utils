@@ -39,7 +39,7 @@
     "@types/alpinejs__mask": "^3.13.4",
     "@types/jquery": "^3.5.34",
     "@types/node": "^25.9.9",
-    "@wordpress/env": "^12.1.0",
+    "@wordpress/env": "^12.4.1",
     "boring-bundler": "^0.11.0",
     "fast-glob": "^3.3.3",
     "husky": "^9.1.7",
